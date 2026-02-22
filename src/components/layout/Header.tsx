@@ -14,12 +14,14 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
+// Single-page nav: semua link ke section di homepage (multipage nanti untuk future dev)
 const navItems = [
   { href: "/", label: "Beranda" },
-  { href: "/tentang-kami", label: "Tentang Kami" },
-  { href: "/produk", label: "Produk" },
+  { href: "/#tentang-kami", label: "Tentang Kami" },
+  { href: "/#info", label: "Info" },
   { href: "/#cara-kerja", label: "Cara Kerja" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/#kontak", label: "Kontak" },
+  { href: "/#faq", label: "Pusat Bantuan" },
 ];
 
 export function Header() {
