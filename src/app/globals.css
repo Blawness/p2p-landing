@@ -1,26 +1,107 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius: 0.625rem;
+  /* Default: dark theme. True black background (bukan abu-abu). Palette: #628141, #8BAE66, #EBD5AB */
+  --background: #0a0a0a;
+  --foreground: #EBD5AB;
+  --card: rgb(10 10 10 / 0.98);
+  --card-foreground: #EBD5AB;
+  --popover: #0a0a0a;
+  --popover-foreground: #EBD5AB;
+  --primary: #8BAE66;
+  --primary-foreground: #0a0a0a;
+  --secondary: #628141;
+  --secondary-foreground: #EBD5AB;
+  --muted: rgb(139 174 102 / 0.12);
+  --muted-foreground: #8BAE66;
+  --accent: #628141;
+  --accent-foreground: #EBD5AB;
+  --destructive: #ef4444;
+  --destructive-foreground: #EBD5AB;
+  --border: rgb(235 213 171 / 0.1);
+  --input: rgb(235 213 171 / 0.06);
+  --ring: #8BAE66;
+  --chart-1: #8BAE66;
+  --chart-2: #628141;
+  --chart-3: #EBD5AB;
+  --chart-4: #0a0a0a;
+  --chart-5: rgb(139 174 102 / 0.8);
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #EBD5AB;
+  --sidebar-primary: #8BAE66;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: rgb(98 129 65 / 0.2);
+  --sidebar-accent-foreground: #EBD5AB;
+  --sidebar-border: rgb(235 213 171 / 0.08);
+  --sidebar-ring: #8BAE66;
+}
+
+.light {
+  --background: #EBD5AB;
+  --foreground: #1B211A;
+  --card: #f5eed9;
+  --card-foreground: #1B211A;
+  --popover: #f5eed9;
+  --popover-foreground: #1B211A;
+  --primary: #628141;
+  --primary-foreground: #EBD5AB;
+  --secondary: #8BAE66;
+  --secondary-foreground: #1B211A;
+  --muted: rgb(139 174 102 / 0.25);
+  --muted-foreground: #628141;
+  --accent: #8BAE66;
+  --accent-foreground: #1B211A;
+  --destructive: #dc2626;
+  --destructive-foreground: #EBD5AB;
+  --border: rgb(27 33 26 / 0.2);
+  --input: rgb(27 33 26 / 0.15);
+  --ring: #628141;
+  --chart-1: #628141;
+  --chart-2: #8BAE66;
+  --chart-3: #1B211A;
+  --chart-4: #EBD5AB;
+  --chart-5: rgb(98 129 65 / 0.8);
+  --sidebar: #f5eed9;
+  --sidebar-foreground: #1B211A;
+  --sidebar-primary: #628141;
+  --sidebar-primary-foreground: #EBD5AB;
+  --sidebar-accent: rgb(139 174 102 / 0.3);
+  --sidebar-accent-foreground: #1B211A;
+  --sidebar-border: rgb(27 33 26 / 0.15);
+  --sidebar-ring: #628141;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
 }

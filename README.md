@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# P2P Lending — Landing Page
 
-## Getting Started
+Landing page untuk platform P2P (Peer-to-Peer) lending. Dibangun sesuai [PRD](../PRD.md) dengan Next.js 16, App Router, shadcn/ui, dan Tailwind CSS v4.
 
-First, run the development server:
+## Tech Stack
+
+- **Next.js 16** (App Router)
+- **Tailwind CSS v4**
+- **shadcn/ui** (Button, Card, Input, Slider, Accordion, Sheet, Tabs, Badge, Avatar, Carousel, Form, Select, Dialog, Sonner, Skeleton, Label)
+- **Lucide React** (icons)
+- **Framer Motion** (installed, siap untuk animasi)
+- **React Hook Form + Zod** (form registrasi)
+- **Zustand** (installed, siap untuk state)
+- **next-themes** (dark mode)
+
+## Menjalankan
 
 ```bash
+# Install (jika belum)
+npm install
+
+# Development
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build
+npm run build
+
+# Production
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000) setelah `npm run dev`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Struktur
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/` — Route & layout (metadata, sitemap, robots)
+- `src/components/layout/` — Header, Footer
+- `src/components/sections/` — Hero, Features, HowItWorks, Calculator, Testimonials, Stats, FAQ
+- `src/components/shared/` — LiveChat (WhatsApp)
+- `src/components/ui/` — shadcn components
+- `src/lib/` — utils, calculations
+- `src/hooks/` — useCalculator
 
-## Learn More
+## Halaman
 
-To learn more about Next.js, take a look at the following resources:
+- `/` — Homepage (semua section)
+- `/tentang-kami` — Tentang Kami
+- `/produk` — Produk pinjaman
+- `/registrasi` — Form pendaftaran (Peminjam/Investor)
+- `/faq` — FAQ
+- `/login` — Placeholder login
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `NEXT_PUBLIC_SITE_URL` — Base URL untuk sitemap/robots (opsional, default: https://p2plending.id)
 
-## Deploy on Vercel
+## Live Chat
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Widget WhatsApp mengarah ke `WHATSAPP_NUMBER` di `src/components/shared/LiveChat.tsx`. Ganti dengan nomor CRM/CS Anda.
